@@ -1,0 +1,184 @@
+[
+	{
+		"key": "text",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "long_text",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "email",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "phone",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "url",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "number",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "rating",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "checkbox",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "date",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "single_select",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "multi_select",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "people",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "file",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": true,
+		"clickable": false
+	},
+	{
+		"key": "connection",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "reference",
+		"computed": true,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "subitem_math",
+		"computed": true,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "formula",
+		"computed": true,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "button",
+		"computed": false,
+		"has_value": false,
+		"accepts_uploads": false,
+		"clickable": true
+	},
+	{
+		"key": "created_at",
+		"computed": true,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "updated_at",
+		"computed": true,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "created_by",
+		"computed": true,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "updated_by",
+		"computed": true,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "auto_number",
+		"computed": true,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "record",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "record_field",
+		"computed": true,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	},
+	{
+		"key": "time_tracking",
+		"computed": false,
+		"has_value": true,
+		"accepts_uploads": false,
+		"clickable": false
+	}
+]

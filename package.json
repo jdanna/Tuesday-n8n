@@ -1,0 +1,60 @@
+{
+	"name": "n8n-nodes-tuesday",
+	"version": "0.1.0",
+	"description": "n8n nodes for Tuesday, the self-hosted work manager: boards, items, columns, groups, comments, files and notebooks, and a trigger on item events",
+	"license": "MIT",
+	"keywords": [
+		"n8n-community-node-package",
+		"tuesday"
+	],
+	"author": {
+		"name": "Joey D'Anna",
+		"email": "25439364+jdanna@users.noreply.github.com"
+	},
+	"homepage": "https://github.com/jdanna/Tuesday/tree/main/n8n",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/jdanna/Tuesday.git",
+		"directory": "n8n"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"typecheck": "tsc --noEmit -p tsconfig.test.json",
+		"test": "vitest run",
+		"gen:api": "openapi-typescript ../backend/tests/shared/openapi.json -o nodes/Tuesday/api-types.ts",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/TuesdayApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Tuesday/Tuesday.node.js",
+			"dist/nodes/TuesdayTrigger/TuesdayTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "0.54.4",
+		"@types/node": "^22.20.5",
+		"eslint": "9.32.0",
+		"n8n-workflow": "2.16.0",
+		"openapi-typescript": "~7.13.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2",
+		"vitest": "^4.1.12"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

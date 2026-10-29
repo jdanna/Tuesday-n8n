@@ -1,0 +1,309 @@
+{
+	"id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+	"workspace_id": "d44aedc8-52c5-46a0-87de-74bbbb5319ea",
+	"name": "Product roadmap",
+	"fields": [
+		{
+			"id": "98906b47-cc9b-4e48-8222-b4fda30820d5",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Name",
+			"type": "text",
+			"config": {},
+			"is_primary": true
+		},
+		{
+			"id": "5a5107be-6d98-427f-b050-beb34f212276",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Owner",
+			"type": "people",
+			"config": {
+				"multiple": true,
+				"avatars_only": false
+			},
+			"is_primary": false
+		},
+		{
+			"id": "992dc659-a1fb-45bc-9297-a72ec47a9e5c",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Status",
+			"type": "single_select",
+			"config": {
+				"options": [
+					{
+						"id": "opt_ddc78a8c",
+						"color": "slate",
+						"label": "Not started"
+					},
+					{
+						"id": "opt_5b901749",
+						"color": "amber",
+						"label": "In progress"
+					},
+					{
+						"id": "opt_75ba8e8b",
+						"color": "red",
+						"label": "Blocked"
+					},
+					{
+						"id": "opt_d2360b11",
+						"color": "green",
+						"label": "Done"
+					}
+				],
+				"auto_create": true
+			},
+			"is_primary": false
+		},
+		{
+			"id": "8489ca1f-6073-4c86-ad67-c9078dd8929f",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Time spent",
+			"type": "time_tracking",
+			"config": {},
+			"is_primary": false
+		},
+		{
+			"id": "bbd091fb-5019-4ec1-a355-c01037bbd6c6",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Due date",
+			"type": "date",
+			"config": {
+				"include_time": false
+			},
+			"is_primary": false
+		},
+		{
+			"id": "51e93a97-d966-4076-8c69-57a26cb5151a",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Priority",
+			"type": "single_select",
+			"config": {
+				"options": [
+					{
+						"id": "opt_c46ed457",
+						"color": "blue",
+						"label": "Low"
+					},
+					{
+						"id": "opt_bb59508a",
+						"color": "amber",
+						"label": "Medium"
+					},
+					{
+						"id": "opt_2cb6f287",
+						"color": "red",
+						"label": "High"
+					}
+				],
+				"auto_create": true
+			},
+			"is_primary": false
+		},
+		{
+			"id": "3fdcf112-ad83-464d-9ec9-7729b72d42bb",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Estimate",
+			"type": "number",
+			"config": {
+				"format": "number",
+				"decimals": null,
+				"prefix": "",
+				"suffix": " pts"
+			},
+			"is_primary": false
+		},
+		{
+			"id": "62458fa9-f49d-49c6-b36c-485e92beacd4",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Tags",
+			"type": "multi_select",
+			"config": {
+				"options": [
+					{
+						"id": "opt_52e50af7",
+						"color": "blue",
+						"label": "Frontend"
+					},
+					{
+						"id": "opt_94e4eac8",
+						"color": "green",
+						"label": "Backend"
+					},
+					{
+						"id": "opt_b2c2f6b6",
+						"color": "pink",
+						"label": "Design"
+					},
+					{
+						"id": "opt_7dfcd4be",
+						"color": "slate",
+						"label": "Infra"
+					},
+					{
+						"id": "opt_2a800132",
+						"color": "cyan",
+						"label": "Mobile"
+					}
+				],
+				"auto_create": true
+			},
+			"is_primary": false
+		},
+		{
+			"id": "445c7497-e634-4aa8-b111-a73472cba4ad",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Done",
+			"type": "checkbox",
+			"config": {},
+			"is_primary": false
+		},
+		{
+			"id": "f925ecb3-b785-4ea6-a79a-ac121f892f92",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Confidence",
+			"type": "rating",
+			"config": {
+				"max": 5
+			},
+			"is_primary": false
+		},
+		{
+			"id": "668abd3f-bedb-4efc-a658-0d656d3ac4e9",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Spec",
+			"type": "url",
+			"config": {},
+			"is_primary": false
+		},
+		{
+			"id": "af8e9ec8-e993-4297-870e-691c8515ae77",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Notes",
+			"type": "long_text",
+			"config": {},
+			"is_primary": false
+		},
+		{
+			"id": "20306864-4a29-46e2-a315-ec985faddc08",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Cost",
+			"type": "formula",
+			"config": {
+				"expression": "{3fdcf112-ad83-464d-9ec9-7729b72d42bb} * 150",
+				"decimals": null,
+				"prefix": "$",
+				"suffix": "",
+				"expression_display": "{Estimate} * 150"
+			},
+			"is_primary": false
+		},
+		{
+			"id": "fc1a5b0e-ff73-4c12-ada8-207f740b3e99",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Bug tracker",
+			"type": "connection",
+			"config": {
+				"target_board_id": "a3906b81-381e-4233-8af1-7e4821175b59",
+				"inverse_field_id": "d7664c09-673b-41db-9b79-20effd999a29",
+				"two_way": true,
+				"multiple": true
+			},
+			"is_primary": false
+		},
+		{
+			"id": "f38e88be-8209-408a-b63d-10116b9c1710",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Severity",
+			"type": "single_select",
+			"config": {
+				"options": [
+					{
+						"id": "opt_2d5ed4ad",
+						"color": "red",
+						"label": "Critical"
+					},
+					{
+						"id": "opt_5d56caad",
+						"color": "orange",
+						"label": "Major"
+					},
+					{
+						"id": "opt_0e304be9",
+						"color": "slate",
+						"label": "Minor"
+					}
+				],
+				"auto_create": true
+			},
+			"is_primary": false
+		},
+		{
+			"id": "c50aea73-d21f-4883-b4f4-be8e07b8c155",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Feature",
+			"type": "connection",
+			"config": {
+				"target_board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+				"inverse_field_id": "e5b8ae59-e193-4830-8c27-dd4a97aff37d",
+				"two_way": true,
+				"multiple": true
+			},
+			"is_primary": false
+		},
+		{
+			"id": "e5b8ae59-e193-4830-8c27-dd4a97aff37d",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Feature (back)",
+			"type": "connection",
+			"config": {
+				"target_board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+				"inverse_field_id": "c50aea73-d21f-4883-b4f4-be8e07b8c155",
+				"two_way": true,
+				"multiple": true
+			},
+			"is_primary": false
+		},
+		{
+			"id": "837716a3-3329-4ebf-b4af-4efe8e5b2137",
+			"board_id": "e1091213-bede-4ed6-b6fa-e92bfab8d13d",
+			"name": "Reported",
+			"type": "date",
+			"config": {
+				"include_time": false
+			},
+			"is_primary": false
+		}
+	],
+	"groups": [
+		{
+			"id": "6d0f39f6-08d0-4cff-a9cd-cfc0420debe0",
+			"name": "This sprint",
+			"color": "teal",
+			"position": 1.0
+		},
+		{
+			"id": "34671f86-7010-462c-bb62-ca00b3315801",
+			"name": "Next up",
+			"color": "blue",
+			"position": 2.0
+		},
+		{
+			"id": "825bceaf-9cc0-4010-a8ec-aff19ea7afb3",
+			"name": "Backlog",
+			"color": "violet",
+			"position": 3.0
+		},
+		{
+			"id": "9aa31557-937e-49be-8497-8c819f1b29b8",
+			"name": "Open",
+			"color": "red",
+			"position": 4.0
+		},
+		{
+			"id": "76157099-76ca-4c10-ac74-1b91c3093865",
+			"name": "Fixed",
+			"color": "green",
+			"position": 5.0
+		}
+	]
+}

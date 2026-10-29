@@ -1,0 +1,142 @@
+# n8n-nodes-tuesday
+
+n8n nodes for [Tuesday](https://github.com/jdanna/Tuesday), the self-hosted work manager:
+
+- **Tuesday** reads and writes boards, columns, groups, items, subitems, comments, files, notebooks, workspaces and members.
+- **Tuesday Trigger** starts a workflow when items change. It subscribes to Tuesday's outgoing webhooks for you and checks
+  their signatures.
+
+Both nodes can be used as tools by n8n's AI Agent.
+
+## Install
+
+- **Community nodes:** Settings → Community Nodes → Install, then enter `n8n-nodes-tuesday`.
+- **Self-hosted, from this folder:** run `npm install && npm run build`, then point n8n at the build:
+  `N8N_CUSTOM_EXTENSIONS=/path/to/n8n/dist`, or mount `dist/` at `/custom/n8n-nodes-tuesday` in the n8n container and set
+  `N8N_CUSTOM_EXTENSIONS=/custom`.
+
+## Credential
+
+| Field | |
+|---|---|
+| Tuesday URL | Where people open Tuesday, e.g. `https://tuesday.example.com` (the node adds `/api/v1`). Inside a Docker network, the API's address works too, e.g. `http://api:8000`. |
+| API Key | A key from Tuesday's Settings → API keys (`tsk_…`). The node acts as the key's owner, with their access. A read-only key works for reads only, and a key limited to one workspace sees only that workspace. |
+| Ignore SSL Issues | For self-signed certificates. |
+
+The HTTP Request node can use this credential as a predefined credential type (*Tuesday API*). Use it for any endpoint
+the node doesn't cover, such as automations, the inbox, panes or exports.
+
+## Operations
+
+Items are Tuesday's rows. Boards, items and notebooks can be picked from a list, pasted as a Tuesday link, or given by ID.
+
+| Resource | Operations |
+|---|---|
+| Board | Create (from a template or a copy of another board, in a folder, shared or private), Delete (to the trash), Get, Get Many, Update |
+| Column | Create (labels for status and tag columns, the linked board for connections, other settings as JSON), Delete, Get Many, Update |
+| Group | Create, Delete (its items go to the trash), Get Many, Update |
+| Item | Create, Create or Update, Delete (to the trash), Duplicate, Get, Get Many, Get History, Move (to a group, or to another board), Update, Click Button |
+| Subitem | Create, Get Many. Subitems are items, so the Item operations update, move and delete them. |
+| Comment | Create (with mentions, which notify people, and replies), Delete, Get Many, Update |
+| File | Upload (to a Files column), Download (one file, or every file in an item's column) |
+| Notebook | Create, Delete, Get, Get Many, Update (rename; replace the text, or add to its start or end) |
+| Workspace | Get Many, Search Items (by name, across boards) |
+| Member | Get Many, Get Me |
+
+Restoring from the trash isn't offered; do that in Tuesday.
+
+### Column values
+
+Item Create, Update and Create or Update, and Subitem Create, list the board's columns as fields. **Map Automatically**
+matches input fields to columns by name, ignoring case. **Map Each Column Manually** sets each column on its own.
+Values are sent by column ID, so renaming a column doesn't break a workflow. Columns Tuesday computes (formulas, lookups,
+auto numbers, created/updated, buttons) aren't listed; File → Upload fills Files columns.
+
+| Column | Value |
+|---|---|
+| Status, dropdown | A label. Unknown labels are added unless the column's settings turn that off; when they do, the field is a list of the labels. |
+| Tags | Labels, comma-separated, or a list. |
+| People | Emails, names or user IDs, comma-separated. `me` is the key's owner. |
+| Connection | Names or IDs of items on the linked board, comma-separated. |
+| Date | A date, or a range as `start/end`. A date column without times keeps the day the value names. |
+| Time tracking | `1h 30m`, `1:30` or hours; `start` or `stop` runs the timer. |
+| Checkbox, number, rating | As is. |
+
+An empty value leaves the column alone. Turn on **Clear Empty Values** to clear it instead. When Tuesday refuses a
+value, the error names the column and the reason, e.g. `Owner: 'x@example.com' is not a member of this workspace`.
+
+**Create or Update** finds the item whose match column equals the incoming value. It updates that item, or creates one if
+none matches. If several match, it fails unless **Update All Matches** is on. Each output item has
+`_action: created | updated`.
+
+### Reading items
+
+**Output** chooses the shape:
+
+- **Simple** (the default): each column by name, with readable values (labels, people's names, linked items' names),
+  next to the item's `id`, `number`, `title`, `group`, `url` and times.
+- **Raw**: values keyed by column ID, as Tuesday stores them.
+- **Both**: the raw values plus the readable fields.
+
+**Get Many** options:
+
+- **Filters**: conditions on a column, joined by *and* or *or*. A condition can also test the item's group, its times
+  and who created or last updated it. Dates take `2026-05-20` or days counted from today (`today`, `today-7`,
+  `today+3`), read in the **Timezone** option (UTC by default).
+- **Sort**, **Search** and **Group**.
+- **Return All** pages through a large board 500 items at a time.
+
+When an item comes from a list, its `url` is built from the credential's Tuesday URL. With `http://api:8000` that link
+won't open in a browser, so use the public address when the links matter.
+
+### Notebooks
+
+A notebook's text is Markdown. `{{row:<item id>}}` and `{{board:<board id>}}` link items and boards: Tuesday shows each
+by name to people who can see it. Adding to the start or end re-reads the text and retries if someone else saved in the
+meantime, so concurrent edits aren't lost.
+
+## Tuesday Trigger
+
+| Parameter | |
+|---|---|
+| Scope | **One Board**, or **Whole Workspace** (workspace admins only; private boards are left out). |
+| Events | Item Created, Updated, Deleted, Restored, Moved; Button Clicked; Comment Created; Record Changed (integration records). |
+| Only When These Columns Change | For Item Updated. |
+| Button | For Button Clicked: only this button. |
+| Ignore Changes Made by This Credential | Skips events caused through the API by the key's owner, so a workflow that writes back to the board doesn't trigger itself. |
+| Output | **Simple**: the event, who did it, the board, the item as Simple output shows it, and `changes` (column, old, new). **Raw**: the payload as Tuesday sends it. |
+
+Activating the workflow creates a webhook in Tuesday (Settings → Webhooks, named "n8n: <workflow>"). Deactivating
+deletes it. Tuesday must be able to reach n8n's production webhook URL; set n8n's `WEBHOOK_URL` if n8n is behind a
+proxy.
+
+**Permissions.**
+
+- Workspace admins can subscribe to any board or to the whole workspace.
+- A member who can edit a board can subscribe to that board with their own key.
+- Restricted members can't subscribe, because a payload holds the whole item. Ask an admin instead.
+- A member's webhook stops delivering if they lose access to the board.
+
+**Delivery.** Each request is signed (`X-Tuesday-Signature`, HMAC-SHA256 with the webhook's secret), and the trigger
+refuses unsigned or altered requests with 401. Delivery is at least once, so each run carries `delivery_id` for
+deduplication. Events the options filter out are acknowledged without running the workflow, and so are Tuesday's test
+pings.
+
+## Development
+
+From this folder:
+
+```bash
+npm install
+npm run build        # n8n-node build → dist/
+npm test             # Vitest: mapping, filters, output, signatures (shared cases with the backend), descriptions
+npm run typecheck
+npm run lint         # n8n's community node rules
+npm run gen:api      # API types from ../backend/tests/shared/openapi.json (scripts/dev.sh gen-types runs it)
+```
+
+`scripts/dev.sh n8n` in the repo root builds the package and starts n8n beside the dev stack at http://localhost:5678.
+Its Tuesday URL is `http://api:8000`. Run it again after a build, since n8n loads nodes only when it starts.
+
+The webhook signature rule lives on both sides: its cases are in `backend/tests/shared/webhook_signatures.json`, checked
+by `backend/tests/test_webhook_signatures.py` and `test/signature.test.ts`.
