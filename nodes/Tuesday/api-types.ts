@@ -5250,7 +5250,7 @@ export interface components {
         };
         /**
          * SourceIn
-         * @description One board a summary, chart, calendar or correlate widget reads; only what the widget's type uses is stored.
+         * @description One board a summary, chart, calendar, gantt or correlate widget reads; only what the widget's type uses is stored.
          */
         SourceIn: {
             /**
@@ -5271,8 +5271,18 @@ export interface components {
              */
             by?: string | null;
             /**
+             * Color By
+             * @description gantt: the column whose options color the bars (null: the board's or group's color)
+             */
+            color_by?: string | null;
+            /**
+             * Depends
+             * @description gantt: the connection column naming what each item waits for
+             */
+            depends?: string | null;
+            /**
              * Fields
-             * @description summary: columns summarized; calendar: date columns; correlate: columns shown (summarized, with `summarize`)
+             * @description summary: columns summarized; calendar: date columns; gantt: the date column bars read, or its start and end columns; correlate: columns shown (summarized, with `summarize`)
              * @default []
              */
             fields: string[];
@@ -5292,6 +5302,11 @@ export interface components {
              * @description correlate (boards after the primary): the primary's connection column to this board, or its column matching `key`
              */
             link?: string | null;
+            /**
+             * Milestone
+             * @description gantt: the checkbox column marking milestones
+             */
+            milestone?: string | null;
             /**
              * Ops
              * @description summary, correlate with `summarize`: column → calculation (the summary row's)
@@ -5718,6 +5733,20 @@ export interface components {
              */
             period: "month" | "week" | "5_days" | "3_days";
             /**
+             * Scale
+             * @description gantt: how much time a screen holds
+             * @default week
+             * @enum {string}
+             */
+            scale: "day" | "week" | "month" | "quarter";
+            /**
+             * Shift
+             * @description gantt: what moving an item does to those waiting for it: push them later when they'd overlap, keep their gap, or leave them
+             * @default push
+             * @enum {string}
+             */
+            shift: "push" | "keep" | "none";
+            /**
              * Show Toolbar
              * @description notebook: keep the formatting toolbar showing
              * @default false
@@ -5725,7 +5754,7 @@ export interface components {
             show_toolbar: boolean;
             /**
              * Sources
-             * @description summary, chart, calendar, combine: the boards read; correlate: the primary board, then 1 to 3 others
+             * @description summary, chart, calendar, gantt, combine: the boards read; correlate: the primary board, then 1 to 3 others
              * @default []
              */
             sources: components["schemas"]["SourceIn"][];
@@ -5749,7 +5778,7 @@ export interface components {
              * @default board_view
              * @enum {string}
              */
-            type: "pages" | "board_view" | "notebook" | "summary" | "chart" | "calendar" | "correlate" | "combine";
+            type: "pages" | "board_view" | "notebook" | "summary" | "chart" | "calendar" | "gantt" | "correlate" | "combine";
             /** @description combine: filters, sorts, hidden columns and layout, on its own columns */
             view?: components["schemas"]["CombineView"];
             /**
