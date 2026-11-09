@@ -5298,6 +5298,12 @@ export interface components {
              */
             depends?: string | null;
             /**
+             * Details
+             * @description calendar: columns shown under each item's name
+             * @default []
+             */
+            details: string[];
+            /**
              * Fields
              * @description summary: columns summarized; calendar: date columns; gantt: the date column bars read, or its start and end columns; correlate: columns shown (summarized, with `summarize`)
              * @default []
@@ -5338,6 +5344,23 @@ export interface components {
              * @default []
              */
             sort: components["schemas"]["SourceSort"][];
+            /**
+             * Subitem Details
+             * @description calendar: subitem columns shown under each subitem's name
+             * @default []
+             */
+            subitem_details: string[];
+            /**
+             * Subitem Fields
+             * @description calendar: the subitems board's date columns its items' subitems show on
+             * @default []
+             */
+            subitem_fields: string[];
+            /**
+             * Subitem Item Details
+             * @description calendar: the item's columns shown under its subitems' names (null: those in `details`)
+             */
+            subitem_item_details?: string[] | null;
             /**
              * Summarize
              * @description correlate (boards after the primary): each line shows `fields` calculated (`ops`) over its matching items, not the items
