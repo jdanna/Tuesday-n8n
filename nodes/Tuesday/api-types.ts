@@ -155,6 +155,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/backups/status/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Restore Status
+         * @description A full restore's progress, for the page that started it: sessions don't survive the restore, so this needs none.
+         */
+        get: operations["restore_status_api_v1_backups_status__token__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/boards/{board_id}": {
         parameters: {
             query?: never;
@@ -745,6 +765,322 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/instance/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Overview */
+        get: operations["overview_api_v1_instance_backups_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/destinations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Destination */
+        post: operations["add_destination_api_v1_instance_backups_destinations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/destinations/{destination_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove Destination
+         * @description Forget the destination; the repository and its snapshots stay where they are.
+         */
+        delete: operations["remove_destination_api_v1_instance_backups_destinations__destination_id__delete"];
+        options?: never;
+        head?: never;
+        /** Edit Destination */
+        patch: operations["edit_destination_api_v1_instance_backups_destinations__destination_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/instance/backups/destinations/{destination_id}/recovery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Recovery Sheet
+         * @description The recovery sheet as a text file: everything needed to reach the repository from a new server.
+         */
+        post: operations["recovery_sheet_api_v1_instance_backups_destinations__destination_id__recovery_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/destinations/{destination_id}/snapshots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Snapshots */
+        get: operations["list_snapshots_api_v1_instance_backups_destinations__destination_id__snapshots_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/destinations/{destination_id}/snapshots/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Refresh Snapshots */
+        post: operations["refresh_snapshots_api_v1_instance_backups_destinations__destination_id__snapshots_refresh_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/destinations/{destination_id}/snapshots/{snapshot_id}/manifest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read Manifest
+         * @description Read a snapshot's manifest (the workspaces in it…) from the repository, for snapshots this server didn't make.
+         */
+        post: operations["read_manifest_api_v1_instance_backups_destinations__destination_id__snapshots__snapshot_id__manifest_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/destinations/{destination_id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test Destination
+         * @description Reach the destination and open its repository, creating it the first time (an SFTP server's host key is pinned on
+         *     first contact); then list its snapshots.
+         */
+        post: operations["test_destination_api_v1_instance_backups_destinations__destination_id__test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/downloads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Request Download
+         * @description Prepare a download of the whole server, encrypted with `passphrase` (never stored past the run).
+         */
+        post: operations["request_download_api_v1_instance_backups_downloads_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/downloads/{run_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download File */
+        get: operations["download_file_api_v1_instance_backups_downloads__run_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/previous/discard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Discard Previous */
+        post: operations["discard_previous_api_v1_instance_backups_previous_discard_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/previous/rollback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Roll Back
+         * @description Go back to the database a full restore set aside (what's been done since the restore is lost).
+         */
+        post: operations["roll_back_api_v1_instance_backups_previous_rollback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/restore/server": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restore Server
+         * @description Replace the whole server with the snapshot. Everyone is signed out when it's done (sessions aren't backed up), so the
+         *     returned `status_token` reads its progress without signing in (`GET /backups/status/{token}`).
+         */
+        post: operations["restore_server_api_v1_instance_backups_restore_server_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/restore/workspace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore Workspace */
+        post: operations["restore_workspace_api_v1_instance_backups_restore_workspace_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Back Up Now */
+        post: operations["back_up_now_api_v1_instance_backups_run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Cancel Run
+         * @description Cancel a run that hasn't started; a download that's ready is deleted.
+         */
+        delete: operations["cancel_run_api_v1_instance_backups_runs__run_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/instance/backups/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Patch Settings */
+        patch: operations["patch_settings_api_v1_instance_backups_settings_patch"];
+        trace?: never;
+    };
     "/api/v1/instance/email": {
         parameters: {
             query?: never;
@@ -1072,6 +1408,23 @@ export interface paths {
         put?: never;
         /** Resend Invite */
         post: operations["resend_invite_api_v1_invites__invite_id__resend_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/maintenance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Maintenance */
+        get: operations["maintenance_api_v1_maintenance_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2702,6 +3055,259 @@ export interface components {
             } | null;
         };
         /**
+         * BackupDestination
+         * @description `initialized`: its repository was opened or created. `existing`: it was added for a repository made elsewhere.
+         *     `public_key` (SFTP): Tuesday's key, to authorize on that server; `host_key_fingerprints`: the server's keys pinned on
+         *     first contact. `secrets_set`: which secret settings hold a value.
+         */
+        BackupDestination: {
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
+            /** Created At */
+            created_at: string;
+            /** Enabled */
+            enabled: boolean;
+            /** Existing */
+            existing: boolean;
+            /** Host Key Fingerprints */
+            host_key_fingerprints: string[];
+            /** Id */
+            id: string;
+            /** Initialized */
+            initialized: boolean;
+            /** Kind */
+            kind: string;
+            /** Last Error */
+            last_error: string | null;
+            /** Last Ok At */
+            last_ok_at: string | null;
+            /** Name */
+            name: string;
+            /** Public Key */
+            public_key: string | null;
+            /** Repository */
+            repository: string;
+            /** Secrets Set */
+            secrets_set: string[];
+            /** Snapshots */
+            snapshots: number;
+        };
+        /**
+         * BackupKind
+         * @description A kind of destination, and the settings its form asks for (`secret` ones are sealed and never sent back).
+         */
+        BackupKind: {
+            /** Fields */
+            fields: components["schemas"]["BackupKindField"][];
+            /** Help */
+            help: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /** BackupKindField */
+        BackupKindField: {
+            /** Help */
+            help: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Placeholder */
+            placeholder: string;
+            /** Required */
+            required: boolean;
+            /** Secret */
+            secret: boolean;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "text" | "number";
+        };
+        /** BackupOverview */
+        BackupOverview: {
+            /** Destinations */
+            destinations: components["schemas"]["BackupDestination"][];
+            /** Email */
+            email: boolean;
+            /** Kinds */
+            kinds: components["schemas"]["BackupKind"][];
+            /** Last Success At */
+            last_success_at: string | null;
+            /** Next Run At */
+            next_run_at: string | null;
+            previous: components["schemas"]["BackupPrevious"] | null;
+            /** Runs */
+            runs: components["schemas"]["BackupRun"][];
+            settings: components["schemas"]["BackupSettings"];
+            /** Warnings */
+            warnings: string[];
+        };
+        /**
+         * BackupPrevious
+         * @description The database a full restore set aside (`<name>_prev`), until it's discarded (`expires_at`, a week on).
+         */
+        BackupPrevious: {
+            /** At */
+            at: string;
+            /** Database */
+            database: string;
+            /** Expires At */
+            expires_at: string;
+            /** Run */
+            run: number | null;
+            /** Snapshot */
+            snapshot: string;
+            /** Snapshot Time */
+            snapshot_time: string | null;
+        };
+        /** BackupRestoreStarted */
+        BackupRestoreStarted: {
+            run: components["schemas"]["BackupRun"];
+            /** Status Token */
+            status_token: string;
+        };
+        /** BackupRestoreStatus */
+        BackupRestoreStatus: {
+            /** Error */
+            error: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Kind */
+            kind: string;
+            /** Progress */
+            progress: string | null;
+            /** Status */
+            status: string;
+        };
+        /**
+         * BackupRun
+         * @description One piece of backup work. `kind`: backup, download, restore_workspace, restore_server, rollback, discard_previous;
+         *     `status`: pending, running, done, failed; `trigger`: nightly, manual, restore (a backup just before one), schedule.
+         *     `result` depends on the kind (per destination for backups; `key`, `filename`, `size`, `expires_at` for downloads).
+         */
+        BackupRun: {
+            /** Created At */
+            created_at: string;
+            /** Destination Id */
+            destination_id: string | null;
+            /** Destination Name */
+            destination_name: string | null;
+            /** Error */
+            error: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Id */
+            id: number;
+            /** Kind */
+            kind: string;
+            /** Params */
+            params: {
+                [key: string]: unknown;
+            };
+            /** Progress */
+            progress: string | null;
+            /** Requested By */
+            requested_by: string | null;
+            /** Requested Label */
+            requested_label: string | null;
+            /** Result */
+            result: {
+                [key: string]: unknown;
+            };
+            /** Started At */
+            started_at: string | null;
+            /** Status */
+            status: string;
+            /** Trigger */
+            trigger: string;
+        };
+        /** BackupSettings */
+        BackupSettings: {
+            /** Alert Hours */
+            alert_hours: number;
+            /** Check Weekday */
+            check_weekday: number;
+            /** Enabled */
+            enabled: boolean;
+            /** Include Files */
+            include_files: boolean;
+            /** Keep Daily */
+            keep_daily: number;
+            /** Keep Monthly */
+            keep_monthly: number;
+            /** Keep Weekly */
+            keep_weekly: number;
+            /** Pre Restore Days */
+            pre_restore_days: number;
+            /** Time */
+            time: string;
+            /** Timezone */
+            timezone: string;
+        };
+        /** BackupSettingsPatch */
+        BackupSettingsPatch: {
+            /** Alert Hours */
+            alert_hours?: number | null;
+            /**
+             * Check Weekday
+             * @description 0 Monday … 6 Sunday: the night repositories are pruned and checked
+             */
+            check_weekday?: number | null;
+            /** Enabled */
+            enabled?: boolean | null;
+            /** Include Files */
+            include_files?: boolean | null;
+            /** Keep Daily */
+            keep_daily?: number | null;
+            /** Keep Monthly */
+            keep_monthly?: number | null;
+            /** Keep Weekly */
+            keep_weekly?: number | null;
+            /** Pre Restore Days */
+            pre_restore_days?: number | null;
+            /**
+             * Time
+             * @description HH:MM, in `timezone`
+             */
+            time?: string | null;
+            /** Timezone */
+            timezone?: string | null;
+        };
+        /**
+         * BackupSnapshot
+         * @description `manifest` (once read): `workspaces` (id, name, boards, items, notebooks, panes, members, files, file_bytes),
+         *     `counts`, `revision`, `include_files`, `created_at`.
+         */
+        BackupSnapshot: {
+            /** Id */
+            id: string;
+            /** Manifest */
+            manifest: {
+                [key: string]: unknown;
+            } | null;
+            /** Short Id */
+            short_id: string;
+            /** Size */
+            size: number | null;
+            /** Tags */
+            tags: string[];
+            /** Time */
+            time: string;
+        };
+        /** BackupTest */
+        BackupTest: {
+            destination: components["schemas"]["BackupDestination"];
+            /** Error */
+            error: string | null;
+            /** Ok */
+            ok: boolean;
+        };
+        /**
          * BoardDetail
          * @description `views_locked`: the reader has only some views, so they can't add, edit or delete views. `linked_boards`: boards
          *     the columns connect to (that the reader can see), with their columns, and the boards further away whose columns
@@ -3097,6 +3703,15 @@ export interface components {
             /** Body */
             body: string;
         };
+        /** Confirm */
+        Confirm: {
+            /**
+             * Password
+             * @description The superadmin's own password (ignored for accounts that have none)
+             * @default
+             */
+            password: string;
+        };
         /**
          * Connection
          * @description A workspace's connection to an outside service. Secrets never come back: `secrets_set` names those stored.
@@ -3210,6 +3825,74 @@ export interface components {
             /** Deactivated */
             deactivated: boolean;
         };
+        /** DestinationIn */
+        DestinationIn: {
+            /**
+             * Config
+             * @default {}
+             */
+            config: {
+                [key: string]: unknown;
+            };
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "s3" | "b2" | "sftp" | "rest" | "local";
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Repo Password
+             * @description An existing repository's password; omit to start a new repository
+             */
+            repo_password?: string | null;
+            /**
+             * Secrets
+             * @default {}
+             */
+            secrets: {
+                [key: string]: string;
+            };
+        };
+        /** DestinationPatch */
+        DestinationPatch: {
+            /** Config */
+            config?: {
+                [key: string]: unknown;
+            } | null;
+            /** Enabled */
+            enabled?: boolean | null;
+            /** Name */
+            name?: string | null;
+            /** Repo Password */
+            repo_password?: string | null;
+            /**
+             * Secrets
+             * @description Only the keys given change; blank values are ignored
+             */
+            secrets?: {
+                [key: string]: string;
+            } | null;
+        };
+        /** DownloadIn */
+        DownloadIn: {
+            /**
+             * Include Files
+             * @default true
+             */
+            include_files: boolean;
+            /** Passphrase */
+            passphrase: string;
+            /**
+             * Password
+             * @description The superadmin's own password (ignored for accounts that have none)
+             * @default
+             */
+            password: string;
+        };
         /**
          * EntityMeta
          * @description A kind of record a provider offers. `events`: what record triggers can wait for; `lines`: line item fields when
@@ -3259,6 +3942,8 @@ export interface components {
             public: boolean;
             /** Renames */
             renames: boolean;
+            /** Reset */
+            reset: boolean;
             /** Row */
             row: ("create" | "place" | "patch" | "remove") | null;
             /** Schema */
@@ -4115,6 +4800,13 @@ export interface components {
         Limits: {
             /** Rows Per Board */
             rows_per_board: number;
+        };
+        /** Maintenance */
+        Maintenance: {
+            /** Active */
+            active: boolean;
+            /** Label */
+            label: string | null;
         };
         /**
          * Me
@@ -5200,6 +5892,11 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** RunIn */
+        RunIn: {
+            /** Destination Ids */
+            destination_ids?: string[] | null;
+        };
         /**
          * SchemeIn
          * @description A custom color scheme; the frontend derives every other token from these (frontend/src/theme/engine.ts).
@@ -5225,6 +5922,27 @@ export interface components {
             mode: "light" | "dark";
             /** Name */
             name: string;
+        };
+        /** ServerRestoreIn */
+        ServerRestoreIn: {
+            /**
+             * Backup First
+             * @default true
+             */
+            backup_first: boolean;
+            /**
+             * Destination Id
+             * Format: uuid
+             */
+            destination_id: string;
+            /**
+             * Password
+             * @description The superadmin's own password (ignored for accounts that have none)
+             * @default
+             */
+            password: string;
+            /** Snapshot Id */
+            snapshot_id: string;
         };
         /** SettingMeta */
         SettingMeta: {
@@ -5851,6 +6569,42 @@ export interface components {
             /** Name */
             name?: string | null;
         };
+        /** WorkspaceRestoreIn */
+        WorkspaceRestoreIn: {
+            /**
+             * Backup First
+             * @default true
+             */
+            backup_first: boolean;
+            /**
+             * Destination Id
+             * Format: uuid
+             */
+            destination_id: string;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "replace" | "copy";
+            /**
+             * Name
+             * @description A copy's name; default “<name> (restored <date>)”
+             */
+            name?: string | null;
+            /**
+             * Password
+             * @description The superadmin's own password (ignored for accounts that have none)
+             * @default
+             */
+            password: string;
+            /** Snapshot Id */
+            snapshot_id: string;
+            /**
+             * Workspace Id
+             * Format: uuid
+             */
+            workspace_id: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -6153,6 +6907,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_status_api_v1_backups_status__token__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupRestoreStatus"];
                 };
             };
             /** @description Validation Error */
@@ -7530,6 +8315,574 @@ export interface operations {
             };
         };
     };
+    overview_api_v1_instance_backups_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupOverview"];
+                };
+            };
+        };
+    };
+    add_destination_api_v1_instance_backups_destinations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DestinationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupDestination"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_destination_api_v1_instance_backups_destinations__destination_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_destination_api_v1_instance_backups_destinations__destination_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DestinationPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupDestination"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recovery_sheet_api_v1_instance_backups_destinations__destination_id__recovery_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Confirm"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_snapshots_api_v1_instance_backups_destinations__destination_id__snapshots_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupSnapshot"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refresh_snapshots_api_v1_instance_backups_destinations__destination_id__snapshots_refresh_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupSnapshot"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_manifest_api_v1_instance_backups_destinations__destination_id__snapshots__snapshot_id__manifest_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+                snapshot_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupSnapshot"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    test_destination_api_v1_instance_backups_destinations__destination_id__test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                destination_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupTest"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_download_api_v1_instance_backups_downloads_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DownloadIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupRun"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_file_api_v1_instance_backups_downloads__run_id__file_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    discard_previous_api_v1_instance_backups_previous_discard_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Confirm"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupRun"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    roll_back_api_v1_instance_backups_previous_rollback_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Confirm"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupRestoreStarted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_server_api_v1_instance_backups_restore_server_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServerRestoreIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupRestoreStarted"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restore_workspace_api_v1_instance_backups_restore_workspace_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkspaceRestoreIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupRun"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    back_up_now_api_v1_instance_backups_run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RunIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupRun"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_run_api_v1_instance_backups_runs__run_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_settings_api_v1_instance_backups_settings_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BackupSettingsPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupSettings"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     email_status_api_v1_instance_email_get: {
         parameters: {
             query?: never;
@@ -8185,6 +9538,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    maintenance_api_v1_maintenance_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Maintenance"];
                 };
             };
         };
