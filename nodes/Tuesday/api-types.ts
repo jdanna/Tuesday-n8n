@@ -2503,6 +2503,23 @@ export interface components {
             /** Password */
             password: string;
         };
+        /** ActionMeta */
+        ActionMeta: {
+            /** Description */
+            description: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Settings */
+            settings: components["schemas"]["SettingMeta"][];
+            /**
+             * Subitem
+             * @description Acts on the subitem that started the run: only with a subitem trigger
+             * @default false
+             */
+            subitem: boolean;
+        };
         /** Activity */
         Activity: {
             /** Action */
@@ -4282,7 +4299,7 @@ export interface components {
         /** Meta */
         Meta: {
             /** Actions */
-            actions: components["schemas"]["StepMeta"][];
+            actions: components["schemas"]["ActionMeta"][];
             /** Board Templates */
             board_templates: components["schemas"]["BoardTemplate"][];
             /** Events */
@@ -5376,17 +5393,6 @@ export interface components {
             /** Label */
             label: string;
         };
-        /** StepMeta */
-        StepMeta: {
-            /** Description */
-            description: string;
-            /** Key */
-            key: string;
-            /** Label */
-            label: string;
-            /** Settings */
-            settings: components["schemas"]["SettingMeta"][];
-        };
         /** SubitemsBoard */
         SubitemsBoard: {
             /** Color */
@@ -5464,6 +5470,12 @@ export interface components {
         TokenMeta: {
             /** Label */
             label: string;
+            /**
+             * Subitem
+             * @description Only with a subitem trigger: reads the subitem that started the run
+             * @default false
+             */
+            subitem: boolean;
             /** Token */
             token: string;
         };
@@ -5531,6 +5543,12 @@ export interface components {
             label: string;
             /** Settings */
             settings: components["schemas"]["SettingMeta"][];
+            /**
+             * Subitems
+             * @description Fires on the board's subitems; steps still act on the item, and the subitem is $subitem
+             * @default false
+             */
+            subitems: boolean;
         };
         /** UnlockIn */
         UnlockIn: {
