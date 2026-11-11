@@ -190,7 +190,10 @@ export interface paths {
         delete: operations["delete_board_api_v1_boards__board_id__delete"];
         options?: never;
         head?: never;
-        /** Update Board */
+        /**
+         * Update Board
+         * @description `position` is the board's place in the caller's own sidebar (services/nav.py).
+         */
         patch: operations["update_board_api_v1_boards__board_id__patch"];
         trace?: never;
     };
@@ -744,7 +747,10 @@ export interface paths {
         delete: operations["delete_folder_api_v1_folders__folder_id__delete"];
         options?: never;
         head?: never;
-        /** Update Folder */
+        /**
+         * Update Folder
+         * @description `position` is the folder's place in the caller's own sidebar (services/nav.py).
+         */
         patch: operations["update_folder_api_v1_folders__folder_id__patch"];
         trace?: never;
     };
@@ -1606,7 +1612,10 @@ export interface paths {
         delete: operations["delete_notebook_api_v1_notebooks__notebook_id__delete"];
         options?: never;
         head?: never;
-        /** Update Notebook */
+        /**
+         * Update Notebook
+         * @description `position` is the notebook's place in the caller's own sidebar (services/nav.py).
+         */
         patch: operations["update_notebook_api_v1_notebooks__notebook_id__patch"];
         trace?: never;
     };
@@ -1665,7 +1674,10 @@ export interface paths {
         delete: operations["delete_pane_api_v1_panes__pane_id__delete"];
         options?: never;
         head?: never;
-        /** Update Pane */
+        /**
+         * Update Pane
+         * @description `position` is the pane's place in the caller's own sidebar (services/nav.py).
+         */
         patch: operations["update_pane_api_v1_panes__pane_id__patch"];
         trace?: never;
     };
@@ -2286,6 +2298,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sidebar/{kind}/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Place In Sidebar
+         * @description Put a folder or page at `position` in the caller's own sidebar. Anyone who sees it may: the order is theirs alone
+         *     (moving a page into another folder is a PATCH of its `folder_id`, for editors).
+         */
+        put: operations["place_in_sidebar_api_v1_sidebar__kind___item_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/{user_id}/avatar": {
         parameters: {
             query?: never;
@@ -2830,6 +2863,28 @@ export interface paths {
         put?: never;
         /** Create Pane */
         post: operations["create_pane_api_v1_workspaces__workspace_id__panes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{workspace_id}/refs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve Text Refs
+         * @description What the references in some Markdown (a long text cell's) point at, as far as the caller can see: the `refs` a
+         *     notebook comes with. Unlike a notebook's body, the text wasn't checked when saved, so files are named only to callers
+         *     who can read them.
+         */
+        post: operations["resolve_text_refs_api_v1_workspaces__workspace_id__refs_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5244,6 +5299,29 @@ export interface components {
             /** Type */
             type: string;
         };
+        /**
+         * NavPosition
+         * @description A folder's or page's place in the caller's own sidebar.
+         */
+        NavPosition: {
+            /** Id */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "board" | "notebook" | "pane" | "folder";
+            /** Position */
+            position: number;
+        };
+        /** NavPositionIn */
+        NavPositionIn: {
+            /**
+             * Position
+             * @description The place among its neighbors in the caller's own sidebar (fractional: between two)
+             */
+            position: number;
+        };
         /** NewUserIn */
         NewUserIn: {
             /** Email */
@@ -5754,6 +5832,14 @@ export interface components {
              * @default
              */
             q: string;
+        };
+        /** RefsIn */
+        RefsIn: {
+            /**
+             * Text
+             * @description Markdown holding {{row:<id>}}-style references (a long text cell's)
+             */
+            text: string;
         };
         /**
          * RemoteFieldMeta
@@ -11574,6 +11660,42 @@ export interface operations {
             };
         };
     };
+    place_in_sidebar_api_v1_sidebar__kind___item_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: "board" | "notebook" | "pane" | "folder";
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NavPositionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NavPosition"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_avatar_api_v1_users__user_id__avatar_get: {
         parameters: {
             query?: never;
@@ -12962,6 +13084,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Pane"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resolve_text_refs_api_v1_workspaces__workspace_id__refs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotebookRefs"];
                 };
             };
             /** @description Validation Error */
