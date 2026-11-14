@@ -4323,6 +4323,8 @@ export interface components {
             links_records: boolean;
             /** Multi Valued */
             multi_valued: boolean;
+            /** Names Users */
+            names_users: boolean;
             /** Operators */
             operators: components["schemas"]["Operator"][];
             /** Type Locked */
