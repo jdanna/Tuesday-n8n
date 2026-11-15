@@ -5582,7 +5582,9 @@ export interface components {
         };
         /**
          * Pane
-         * @description `widgets`: only those the reader can see. `layout_locked`: layout saves are refused until it's unlocked.
+         * @description `widgets`: only those the reader can see. `layout_locked`: layout saves are refused until it's unlocked. `tabs`: in
+         *     order, each a layout of its own made of the widgets whose `tab` names it (none: every widget, one layout). `fill_height`:
+         *     the layout is drawn to end at the bottom of the window.
          */
         Pane: {
             /** Color */
@@ -5591,6 +5593,8 @@ export interface components {
             created_at: string;
             /** Created By */
             created_by: string | null;
+            /** Fill Height */
+            fill_height: boolean;
             /** Folder Id */
             folder_id: string | null;
             /** Id */
@@ -5601,6 +5605,8 @@ export interface components {
             name: string;
             /** Position */
             position: number;
+            /** Tabs */
+            tabs: components["schemas"]["PaneTab"][];
             /** Updated At */
             updated_at: string;
             /** Updated By */
@@ -5640,6 +5646,11 @@ export interface components {
         PanePatch: {
             /** Color */
             color?: string | null;
+            /**
+             * Fill Height
+             * @description Window height: the layout's rows stretch so it ends at the bottom of the window
+             */
+            fill_height?: boolean | null;
             /** Folder Id */
             folder_id?: string | null;
             /**
@@ -5652,10 +5663,29 @@ export interface components {
             /** Position */
             position?: number | null;
             /**
+             * Tabs
+             * @description The pane's tabs, in order (empty: one layout). A removed tab's widgets move to the first tab left, below its own; refused while the layout is locked
+             */
+            tabs?: components["schemas"]["PaneTabIn"][] | null;
+            /**
              * Visibility
              * @description Only the pane's creator can change it
              */
             visibility?: ("workspace" | "private") | null;
+        };
+        /** PaneTab */
+        PaneTab: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** PaneTabIn */
+        PaneTabIn: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** PaneWidgetsIn */
         PaneWidgetsIn: {
@@ -6734,6 +6764,11 @@ export interface components {
              * @default false
              */
             stacked: boolean;
+            /**
+             * Tab
+             * @description panes with tabs: the tab it's on (unknown or unset: the first)
+             */
+            tab?: string | null;
             /**
              * Tile Size
              * @description pages: tiles with a preview, or one line per page
