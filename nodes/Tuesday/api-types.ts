@@ -4453,6 +4453,11 @@ export interface components {
         FormulaCheckIn: {
             /** Expression */
             expression: string;
+            /**
+             * Field Id
+             * @description The Formula column being edited, so the preview's random values (RANDOMID) are the column's
+             */
+            field_id?: string | null;
             /** Row Id */
             row_id?: string | null;
         };
