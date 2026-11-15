@@ -2543,10 +2543,10 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Lock Dashboard
-         * @description Lock or unlock the layout. A home never saved yet starts from the default widgets.
+         * Update Dashboard
+         * @description The layout's settings, as a pane's (lock, tabs, window height). A home never saved yet starts from the default widgets.
          */
-        patch: operations["lock_dashboard_api_v1_workspaces__workspace_id__dashboard_patch"];
+        patch: operations["update_dashboard_api_v1_workspaces__workspace_id__dashboard_patch"];
         trace?: never;
     };
     "/api/v1/workspaces/{workspace_id}/folders": {
@@ -3948,11 +3948,6 @@ export interface components {
             /** Widgets */
             widgets: components["schemas"]["WidgetIn"][];
         };
-        /** DashboardPatch */
-        DashboardPatch: {
-            /** Layout Locked */
-            layout_locked: boolean;
-        };
         /** DeactivatedIn */
         DeactivatedIn: {
             /** Deactivated */
@@ -4507,11 +4502,15 @@ export interface components {
         };
         /**
          * Home
-         * @description The current user's home layout: `widgets` only those they can see; `layout_locked`: saves are refused until it's unlocked.
+         * @description The current user's home layout.
          */
         Home: {
+            /** Fill Height */
+            fill_height: boolean;
             /** Layout Locked */
             layout_locked: boolean;
+            /** Tabs */
+            tabs: components["schemas"]["LayoutTab"][];
             /** Widgets */
             widgets: {
                 [key: string]: unknown;
@@ -4935,6 +4934,41 @@ export interface components {
             item: string;
             /** Message */
             message: string;
+        };
+        /**
+         * LayoutPatch
+         * @description A widget layout's settings, a pane's or a home's (layouts.update_layout).
+         */
+        LayoutPatch: {
+            /**
+             * Fill Height
+             * @description Window height: the layout's rows stretch so it ends at the bottom of the window
+             */
+            fill_height?: boolean | null;
+            /**
+             * Layout Locked
+             * @description Keep the widgets as they are (layout saves are refused) until unlocked
+             */
+            layout_locked?: boolean | null;
+            /**
+             * Tabs
+             * @description Its tabs, in order (empty: one layout). A removed tab's widgets move to the first tab left, below its own; refused while the layout is locked
+             */
+            tabs?: components["schemas"]["LayoutTabIn"][] | null;
+        };
+        /** LayoutTab */
+        LayoutTab: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** LayoutTabIn */
+        LayoutTabIn: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** Limits */
         Limits: {
@@ -5582,9 +5616,7 @@ export interface components {
         };
         /**
          * Pane
-         * @description `widgets`: only those the reader can see. `layout_locked`: layout saves are refused until it's unlocked. `tabs`: in
-         *     order, each a layout of its own made of the widgets whose `tab` names it (none: every widget, one layout). `fill_height`:
-         *     the layout is drawn to end at the bottom of the window.
+         * @description A pane and its layout.
          */
         Pane: {
             /** Color */
@@ -5606,7 +5638,7 @@ export interface components {
             /** Position */
             position: number;
             /** Tabs */
-            tabs: components["schemas"]["PaneTab"][];
+            tabs: components["schemas"]["LayoutTab"][];
             /** Updated At */
             updated_at: string;
             /** Updated By */
@@ -5664,28 +5696,14 @@ export interface components {
             position?: number | null;
             /**
              * Tabs
-             * @description The pane's tabs, in order (empty: one layout). A removed tab's widgets move to the first tab left, below its own; refused while the layout is locked
+             * @description Its tabs, in order (empty: one layout). A removed tab's widgets move to the first tab left, below its own; refused while the layout is locked
              */
-            tabs?: components["schemas"]["PaneTabIn"][] | null;
+            tabs?: components["schemas"]["LayoutTabIn"][] | null;
             /**
              * Visibility
              * @description Only the pane's creator can change it
              */
             visibility?: ("workspace" | "private") | null;
-        };
-        /** PaneTab */
-        PaneTab: {
-            /** Id */
-            id: string;
-            /** Name */
-            name: string;
-        };
-        /** PaneTabIn */
-        PaneTabIn: {
-            /** Id */
-            id: string;
-            /** Name */
-            name: string;
         };
         /** PaneWidgetsIn */
         PaneWidgetsIn: {
@@ -12293,7 +12311,7 @@ export interface operations {
             };
         };
     };
-    lock_dashboard_api_v1_workspaces__workspace_id__dashboard_patch: {
+    update_dashboard_api_v1_workspaces__workspace_id__dashboard_patch: {
         parameters: {
             query?: never;
             header?: never;
@@ -12304,7 +12322,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["DashboardPatch"];
+                "application/json": components["schemas"]["LayoutPatch"];
             };
         };
         responses: {
