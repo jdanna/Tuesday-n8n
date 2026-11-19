@@ -714,6 +714,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/fields/{field_id}/width": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set Field Width
+         * @description Set the caller's own width and/or auto-fit for a column (those given). Anyone who sees the board may: it changes the
+         *     column for them alone, so no one else hears of it. A column's `width`/`fit_width` PATCHed are the default for everyone
+         *     who hasn't set theirs.
+         */
+        put: operations["set_field_width_api_v1_fields__field_id__width_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files": {
         parameters: {
             query?: never;
@@ -4357,6 +4379,19 @@ export interface components {
             operators: components["schemas"]["Operator"][];
             /** Type Locked */
             type_locked: boolean;
+        };
+        /** FieldWidthIn */
+        FieldWidthIn: {
+            /**
+             * Fit Width
+             * @description The caller's own auto-fit; null falls back to the column's
+             */
+            fit_width?: boolean | null;
+            /**
+             * Width
+             * @description The caller's own width in pixels (60–800); null falls back to the column's
+             */
+            width?: number | null;
         };
         /** FileRef */
         FileRef: {
@@ -8475,6 +8510,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RecordOption"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_field_width_api_v1_fields__field_id__width_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                field_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FieldWidthIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Field"];
                 };
             };
             /** @description Validation Error */
