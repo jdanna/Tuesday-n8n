@@ -6207,12 +6207,19 @@ export interface components {
         SettingMeta: {
             /** Board Key */
             board_key?: string | null;
+            /**
+             * Help
+             * @description A line under the setting saying what it takes
+             */
+            help?: string | null;
             /** Key */
             key: string;
             /** Label */
             label: string;
             /** Options */
             options?: string[] | null;
+            /** Placeholder */
+            placeholder?: string | null;
             /** Required */
             required?: boolean | null;
             /** Type */
