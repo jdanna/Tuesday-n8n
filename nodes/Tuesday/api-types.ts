@@ -6892,7 +6892,7 @@ export interface components {
             view_id?: string | null;
             /**
              * W
-             * @description Width in 12-column grid units
+             * @description Width in 12-column grid units (at least 2, or 1 for a summary)
              * @default 6
              */
             w: number;
