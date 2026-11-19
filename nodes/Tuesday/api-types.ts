@@ -600,6 +600,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/connections/{connection_id}/choices/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Choices
+         * @description One of the provider's lists its steps pick from (`Provider.choices`: Slack's channels), read from the service now, for
+         *     whoever may build automations on the connection.
+         */
+        get: operations["list_choices_api_v1_connections__connection_id__choices__kind__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/connections/{connection_id}/sync": {
         parameters: {
             query?: never;
@@ -3700,6 +3721,18 @@ export interface components {
         Body_upload_workspace_icon_api_v1_workspaces__workspace_id__icon_post: {
             /** File */
             file: string;
+        };
+        /**
+         * Choice
+         * @description An entry of a provider's list a step picks from (`remote_choice` settings: Slack's channels).
+         */
+        Choice: {
+            /** Hint */
+            hint: string;
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
         };
         /**
          * ColumnChoice
@@ -8224,6 +8257,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuthorizeUrl"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_choices_api_v1_connections__connection_id__choices__kind__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                connection_id: string;
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Choice"][];
                 };
             };
             /** @description Validation Error */
