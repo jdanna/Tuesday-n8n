@@ -6840,6 +6840,12 @@ export interface components {
              */
             shift: "push" | "keep" | "none";
             /**
+             * Show Board Header
+             * @description summary: each board's name above its numbers
+             * @default true
+             */
+            show_board_header: boolean;
+            /**
              * Show Toolbar
              * @description notebook: keep the formatting toolbar showing
              * @default false
