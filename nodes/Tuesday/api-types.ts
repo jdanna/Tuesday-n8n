@@ -3906,6 +3906,8 @@ export interface components {
          *     Admins get every field; other members get the connections they may build on, without the admin-only ones. `read_only`:
          *     Tuesday never changes anything in the service through it (steps that would are refused). `writable`: what its
          *     credentials may change (entity keys and the provider's `write_targets` keys), read when it signed in; null: everything.
+         *     `webhook_registered`: the service calls `webhook_url` because Tuesday registered it there (null: an admin pastes it there
+         *     instead); `webhook_error`: why Tuesday couldn't, so changes arrive by polling.
          */
         Connection: {
             /** Account Name */
@@ -3944,6 +3946,10 @@ export interface components {
              * @enum {string}
              */
             usable_by: "admins" | "members";
+            /** Webhook Error */
+            webhook_error?: string | null;
+            /** Webhook Registered */
+            webhook_registered?: boolean | null;
             /** Webhook Url */
             webhook_url?: string | null;
             /** Workspace Id */
@@ -5844,7 +5850,8 @@ export interface components {
          * @description An integration (app/integrations/). `setup_help`: numbered steps in a little Markdown, with `{redirect_uri}` to fill in;
          *     `credential_fields` are settings (`secret` ones are never sent back). `oauth`: connecting signs in to the service (else
          *     the credentials are the sign-in, checked when saved). `multiple_connections`: a workspace may connect several accounts;
-         *     otherwise one, and connecting another means disconnecting it first. `icon`: a Material Design Icons name, in one color;
+         *     otherwise one, and connecting another means disconnecting it first. `registers_webhooks`: Tuesday registers the
+         *     connection's webhook URL with the service when it signs in. `icon`: a Material Design Icons name, in one color;
          *     `logo`: the service's own mark, a one-color SVG the web app serves at `/integrations/<logo>` and draws like `icon` (empty: none). `write_targets`: what its steps without a record
          *     column change, which a connection's `writable` may name beside entity keys (an `integration` setting's `writes_to`).
          */
@@ -5871,6 +5878,8 @@ export interface components {
             multiple_connections: boolean;
             /** Oauth */
             oauth: boolean;
+            /** Registers Webhooks */
+            registers_webhooks: boolean;
             /** Setup Help */
             setup_help: string;
             /** Webhooks */
