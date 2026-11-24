@@ -3904,7 +3904,8 @@ export interface components {
          * Connection
          * @description A workspace's connection to an outside service. Secrets never come back: `secrets_set` names those stored.
          *     Admins get every field; other members get the connections they may build on, without the admin-only ones. `read_only`:
-         *     Tuesday never changes anything in the service through it (steps that would are refused).
+         *     Tuesday never changes anything in the service through it (steps that would are refused). `writable`: what its
+         *     credentials may change (entity keys and the provider's `write_targets` keys), read when it signed in; null: everything.
          */
         Connection: {
             /** Account Name */
@@ -3947,6 +3948,8 @@ export interface components {
             webhook_url?: string | null;
             /** Workspace Id */
             workspace_id: string;
+            /** Writable */
+            writable: string[] | null;
         };
         /**
          * ConnectionCreated
@@ -5841,7 +5844,8 @@ export interface components {
          * @description An integration (app/integrations/). `setup_help`: numbered steps in a little Markdown, with `{redirect_uri}` to fill in;
          *     `credential_fields` are settings (`secret` ones are never sent back). `oauth`: connecting signs in to the service (else
          *     the credentials are the sign-in, checked when saved). `multiple_connections`: a workspace may connect several accounts;
-         *     otherwise one, and connecting another means disconnecting it first.
+         *     otherwise one, and connecting another means disconnecting it first. `write_targets`: what its steps without a record
+         *     column change, which a connection's `writable` may name beside entity keys (an `integration` setting's `writes_to`).
          */
         ProviderMeta: {
             /** Credential Fields */
@@ -5868,6 +5872,8 @@ export interface components {
             setup_help: string;
             /** Webhooks */
             webhooks: boolean;
+            /** Write Targets */
+            write_targets: components["schemas"]["Operator"][];
         };
         /** PublicLinkIn */
         PublicLinkIn: {
@@ -6297,6 +6303,11 @@ export interface components {
              * @description An integration column or connection a step changes the service through: read-only connections can't be chosen
              */
             writes?: boolean | null;
+            /**
+             * Writes To
+             * @description On an `integration` setting that `writes`: the provider's write target the step changes; connections whose `writable` leaves it out can't be chosen
+             */
+            writes_to?: string | null;
         } & {
             [key: string]: unknown;
         };
