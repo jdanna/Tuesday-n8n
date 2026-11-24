@@ -5844,7 +5844,8 @@ export interface components {
          * @description An integration (app/integrations/). `setup_help`: numbered steps in a little Markdown, with `{redirect_uri}` to fill in;
          *     `credential_fields` are settings (`secret` ones are never sent back). `oauth`: connecting signs in to the service (else
          *     the credentials are the sign-in, checked when saved). `multiple_connections`: a workspace may connect several accounts;
-         *     otherwise one, and connecting another means disconnecting it first. `write_targets`: what its steps without a record
+         *     otherwise one, and connecting another means disconnecting it first. `icon`: a Material Design Icons name, in one color;
+         *     `logo`: the service's own mark, a one-color SVG the web app serves at `/integrations/<logo>` and draws like `icon` (empty: none). `write_targets`: what its steps without a record
          *     column change, which a connection's `writable` may name beside entity keys (an `integration` setting's `writes_to`).
          */
         ProviderMeta: {
@@ -5864,6 +5865,8 @@ export interface components {
             key: string;
             /** Label */
             label: string;
+            /** Logo */
+            logo: string;
             /** Multiple Connections */
             multiple_connections: boolean;
             /** Oauth */
