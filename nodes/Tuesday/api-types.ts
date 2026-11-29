@@ -4804,7 +4804,8 @@ export interface components {
         };
         /**
          * InboxItem
-         * @description `kind`: "mention", "assigned", "comment_reply" or "item_comment". `excerpt`: the comment as text (mentions as @Name).
+         * @description `kind`: "mention", "assigned", "comment_reply" or "item_comment". About a `row` or (a mention) a `notebook`. `excerpt`: the
+         *     comment, or the line mentioning the reader, as text (mentions as @Name).
          */
         InboxItem: {
             actor: components["schemas"]["CommentAuthor"];
@@ -4818,10 +4819,18 @@ export interface components {
             id: string;
             /** Kind */
             kind: string;
+            notebook: components["schemas"]["InboxNotebook"] | null;
             /** Read */
             read: boolean;
-            row: components["schemas"]["InboxRow"];
+            row: components["schemas"]["InboxRow"] | null;
             workspace: components["schemas"]["InboxWorkspace"];
+        };
+        /** InboxNotebook */
+        InboxNotebook: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** InboxReadIn */
         InboxReadIn: {
@@ -5574,6 +5583,10 @@ export interface components {
             /** Rows */
             rows: {
                 [key: string]: components["schemas"]["RowRef"];
+            };
+            /** Users */
+            users: {
+                [key: string]: components["schemas"]["UserRef"];
             };
         };
         /**
@@ -6665,6 +6678,11 @@ export interface components {
             name: string;
             /** Role */
             role?: ("admin" | "member" | "viewer") | null;
+        };
+        /** UserRef */
+        UserRef: {
+            /** Name */
+            name: string;
         };
         /** ValidationError */
         ValidationError: {
