@@ -1954,6 +1954,7 @@ export interface paths {
         /**
          * Public Board
          * @description The board's schema with only the columns and views the page shows; no subitems, nothing linked beyond what those columns name.
+         *     Every group starts expanded (an empty list, so the browser's own memory doesn't fold any either).
          */
         get: operations["public_board_api_v1_public__token__boards__board_id__get"];
         put?: never;
