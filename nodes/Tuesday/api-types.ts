@@ -506,6 +506,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/boards/{board_id}/text-files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Text Files
+         * @description What the files in rows' long text are (its Markdown holds only their ids): for views that list a board's files.
+         */
+        post: operations["text_files_api_v1_boards__board_id__text_files_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/boards/{board_id}/views": {
         parameters: {
             query?: never;
@@ -763,8 +783,32 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Download */
+        /**
+         * Download
+         * @description The file itself (or the part a `Range` header asks for). `row`: a row holding it, which makes the access check quicker.
+         */
         get: operations["download_api_v1_files__file_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{file_id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Preview
+         * @description A picture of the file (WebP): images, PDFs' first page, and Office files that carry one. 202 while it's still to be drawn, 404 when
+         *     there's none. `size` "large" (for a whole window) exists only for images browsers can't show themselves.
+         */
+        get: operations["preview_api_v1_files__file_id__preview_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1970,9 +2014,26 @@ export interface paths {
         };
         /**
          * Public File
-         * @description A file one of the page's notebooks shows.
+         * @description A file the page shows: in one of its notebooks, or in a column of a row it shows (`row`).
          */
         get: operations["public_file_api_v1_public__token__files__file_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/{token}/files/{file_id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public Preview */
+        get: operations["public_preview_api_v1_public__token__files__file_id__preview_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4380,6 +4441,8 @@ export interface components {
             links_boards: boolean;
             /** Links Records */
             links_records: boolean;
+            /** Markdown */
+            markdown: boolean;
             /** Multi Valued */
             multi_valued: boolean;
             /** Names Users */
@@ -4406,6 +4469,8 @@ export interface components {
         FileRef: {
             /** Content Type */
             content_type: string;
+            /** Created At */
+            created_at?: string | null;
             /** Name */
             name: string;
             /** Size */
@@ -6577,6 +6642,26 @@ export interface components {
             /** To */
             to?: string | null;
         };
+        /**
+         * TextFiles
+         * @description Files named in rows' long text, by id; those the text doesn't really hold, or gone, are left out.
+         */
+        TextFiles: {
+            /** Files */
+            files: {
+                [key: string]: components["schemas"]["FileRef"];
+            };
+        };
+        /** TextFilesIn */
+        TextFilesIn: {
+            /**
+             * Rows
+             * @description Row id → ids of files its long text shows or attaches
+             */
+            rows: {
+                [key: string]: string[];
+            };
+        };
         /** TokenMeta */
         TokenMeta: {
             /** Label */
@@ -8119,6 +8204,41 @@ export interface operations {
             };
         };
     };
+    text_files_api_v1_boards__board_id__text_files_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                board_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TextFilesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TextFiles"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     create_view_api_v1_boards__board_id__views_post: {
         parameters: {
             query?: never;
@@ -8642,6 +8762,41 @@ export interface operations {
         parameters: {
             query?: {
                 download?: boolean;
+                row?: string | null;
+            };
+            header?: never;
+            path: {
+                file_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_api_v1_files__file_id__preview_get: {
+        parameters: {
+            query?: {
+                size?: "tile" | "large";
+                row?: string | null;
             };
             header?: never;
             path: {
@@ -11093,7 +11248,45 @@ export interface operations {
     };
     public_file_api_v1_public__token__files__file_id__get: {
         parameters: {
-            query?: never;
+            query?: {
+                row?: string | null;
+                download?: boolean;
+            };
+            header?: never;
+            path: {
+                token: string;
+                file_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    public_preview_api_v1_public__token__files__file_id__preview_get: {
+        parameters: {
+            query?: {
+                size?: "tile" | "large";
+                row?: string | null;
+            };
             header?: never;
             path: {
                 token: string;
