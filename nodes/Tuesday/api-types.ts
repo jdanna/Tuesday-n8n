@@ -1932,7 +1932,8 @@ export interface paths {
         };
         /**
          * Describe
-         * @description What the link shows; just `locked` (nothing else, not even its name) until its password is given.
+         * @description What the link shows; just `locked` (nothing else, not even its name) until its password is given. `title` is the browser
+         *     tab's (a view's is its board's name), `icon` the workspace's icon through the link (its address changes with it), if it has one.
          */
         get: operations["describe_api_v1_public__token__get"];
         put?: never;
@@ -2075,7 +2076,7 @@ export interface paths {
         };
         /**
          * Public Icon
-         * @description The workspace's icon, which forms show at the top.
+         * @description The workspace's icon, which forms show at the top and every link's page has as its favicon.
          */
         get: operations["public_icon_api_v1_public__token__icon_get"];
         put?: never;
