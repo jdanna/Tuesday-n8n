@@ -3665,7 +3665,7 @@ export interface components {
             } | null;
             /**
              * Visibility
-             * @description Only the board's creator can change it
+             * @description Only the board's creator can change it. In a shared folder, private overrides the folder and workspace follows it again; a private folder's pages stay private
              */
             visibility?: ("workspace" | "private") | null;
         };
@@ -5622,7 +5622,7 @@ export interface components {
             version?: number | null;
             /**
              * Visibility
-             * @description Only the notebook's creator can change it
+             * @description Only the notebook's creator can change it. In a shared folder, private overrides the folder and workspace follows it again; a private folder's pages stay private
              */
             visibility?: ("workspace" | "private") | null;
         };
@@ -5858,7 +5858,7 @@ export interface components {
             tabs?: components["schemas"]["LayoutTabIn"][] | null;
             /**
              * Visibility
-             * @description Only the pane's creator can change it
+             * @description Only the pane's creator can change it. In a shared folder, private overrides the folder and workspace follows it again; a private folder's pages stay private
              */
             visibility?: ("workspace" | "private") | null;
         };
