@@ -6064,7 +6064,8 @@ export interface components {
         };
         /**
          * RemoteFieldMeta
-         * @description `kind`: how values read and write (numbers and money as numbers, dates as ISO dates).
+         * @description `kind`: how values read and write (numbers and money as numbers, dates as ISO dates). `readable` False: only written
+         *     by create steps, never shown (no lookups, tokens, imports or pickers).
          */
         RemoteFieldMeta: {
             /** Hint */
@@ -6078,6 +6079,8 @@ export interface components {
             kind: "text" | "number" | "money" | "date" | "bool" | "status" | "email" | "url";
             /** Label */
             label: string;
+            /** Readable */
+            readable: boolean;
             /** Required */
             required: boolean;
             /** Writable */
