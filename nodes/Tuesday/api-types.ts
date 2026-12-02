@@ -2369,6 +2369,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/rows/{row_id}/hidden-by": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Hidden By
+         * @description Why a page showing the board with these filters and search leaves the row out (an item just made there), judged as
+         *     the row query's Python path judges it. 404 when the caller can't see the row at all (a view-limited grant).
+         */
+        post: operations["hidden_by_api_v1_rows__row_id__hidden_by_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/rows/{row_id}/restore": {
         parameters: {
             query?: never;
@@ -4643,6 +4664,37 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /**
+         * HiddenBy
+         * @description Why a row query with these filters and search leaves the row out. `hidden`: it does. `search`: the search text isn't in
+         *     any of its values. `clauses`: per group of filters (OR-ed; AND within one), the indexes of the request's filters the row
+         *     fails, when every group has one (each group would show it without those); empty when the filters show it.
+         */
+        HiddenBy: {
+            /** Clauses */
+            clauses: number[][];
+            /** Hidden */
+            hidden: boolean;
+            /** Search */
+            search: boolean;
+        };
+        /**
+         * HiddenByIn
+         * @description The filters and search a page shows a board's rows with, as sent to the row query.
+         */
+        HiddenByIn: {
+            /** Filters */
+            filters?: {
+                [key: string]: unknown;
+            }[];
+            /** Q */
+            q?: string | null;
+            /**
+             * Tz
+             * @description IANA timezone (e.g. Europe/Paris) days are read in: a filter asking about a day matches times on that day there. Default UTC
+             */
+            tz?: string | null;
         };
         /**
          * Home
@@ -11995,6 +12047,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    hidden_by_api_v1_rows__row_id__hidden_by_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                row_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HiddenByIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HiddenBy"];
                 };
             };
             /** @description Validation Error */
