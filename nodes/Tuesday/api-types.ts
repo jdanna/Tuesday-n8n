@@ -3890,19 +3890,28 @@ export interface components {
         };
         /** Body_attach_file_api_v1_rows__row_id__fields__field_id__files_post */
         Body_attach_file_api_v1_rows__row_id__fields__field_id__files_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** Body_import_preview_api_v1_workspaces__workspace_id__import_preview_post */
         Body_import_preview_api_v1_workspaces__workspace_id__import_preview_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** Body_upload_api_v1_files_post */
         Body_upload_api_v1_files_post: {
             /** Field Id */
             field_id?: string | null;
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
             /**
              * Workspace Id
@@ -3912,24 +3921,36 @@ export interface components {
         };
         /** Body_upload_avatar_api_v1_me_avatar_post */
         Body_upload_avatar_api_v1_me_avatar_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** Body_upload_item_api_v1_fields__field_id__records_upload_post */
         Body_upload_item_api_v1_fields__field_id__records_upload_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
             /** Group Id */
             group_id?: string | null;
         };
         /** Body_upload_record_api_v1_rows__row_id__records__field_id__upload_post */
         Body_upload_record_api_v1_rows__row_id__records__field_id__upload_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** Body_upload_workspace_icon_api_v1_workspaces__workspace_id__icon_post */
         Body_upload_workspace_icon_api_v1_workspaces__workspace_id__icon_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /**
@@ -6845,6 +6866,11 @@ export interface components {
         TokenMeta: {
             /** Label */
             label: string;
+            /**
+             * Step
+             * @description Set by steps of this action type: reads what the last one before it gave (empty without one)
+             */
+            step?: string | null;
             /**
              * Subitem
              * @description Only with a subitem trigger: reads the subitem that started the run
