@@ -793,6 +793,8 @@ export interface paths {
         /**
          * Upload
          * @description Upload a file; put the returned id into a Files column value or a notebook (`{{file:id}}`, or an image's URL).
+         *     `field_id`: the Files column it's for, whose storage it then goes to (a connected service it may keep its files in);
+         *     without it, Tuesday keeps the file.
          */
         post: operations["upload_api_v1_files_post"];
         delete?: never;
@@ -3898,6 +3900,8 @@ export interface components {
         };
         /** Body_upload_api_v1_files_post */
         Body_upload_api_v1_files_post: {
+            /** Field Id */
+            field_id?: string | null;
             /** File */
             file: string;
             /**
@@ -4603,6 +4607,11 @@ export interface components {
             name: string;
             /** Size */
             size: number;
+            /**
+             * Stored In
+             * @description The connected service keeping the file (a Files column's storage: `dropbox`, `gdrive`); absent when Tuesday keeps it
+             */
+            stored_in?: string | null;
         };
         /** Folder */
         Folder: {
