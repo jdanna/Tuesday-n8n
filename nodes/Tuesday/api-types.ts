@@ -52,7 +52,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Provider Hook Check
+         * @description A service checking the connection's webhook URL before it sends events there (Dropbox echoes a `challenge`).
+         */
+        get: operations["provider_hook_check_api_integrations_hooks__token__get"];
         put?: never;
         /**
          * Provider Hook
@@ -728,6 +732,27 @@ export interface paths {
          *     the service can't be asked (signed out, unreachable), records already cached whose names match, if any.
          */
         post: operations["search_records_api_v1_fields__field_id__records_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fields/{field_id}/records/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload Item
+         * @description Upload a file to the column's service and add an item for it (named as the file), linking it, in `group_id` (else the
+         *     first group).
+         */
+        post: operations["upload_item_api_v1_fields__field_id__records_upload_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2390,6 +2415,69 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/rows/{row_id}/records/{field_id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Record Content
+         * @description The file the row links in this record column, read from the service as it comes (or the part a `Range` header asks
+         *     for). For whoever sees the row.
+         */
+        get: operations["record_content_api_v1_rows__row_id__records__field_id__content_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rows/{row_id}/records/{field_id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Record Preview
+         * @description A picture of the file the row links, from the service; 404 when it has none. `v`: the file's version, so a changed
+         *     file's picture has another URL (browsers keep each a day).
+         */
+        get: operations["record_preview_api_v1_rows__row_id__records__field_id__preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rows/{row_id}/records/{field_id}/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload Record
+         * @description Upload a file to the column's service (into its connection's upload folder) and link it here, in place of any file the
+         *     item linked (that one stays in the service).
+         */
+        post: operations["upload_record_api_v1_rows__row_id__records__field_id__upload_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/rows/{row_id}/restore": {
         parameters: {
             query?: never;
@@ -3823,6 +3911,18 @@ export interface components {
             /** File */
             file: string;
         };
+        /** Body_upload_item_api_v1_fields__field_id__records_upload_post */
+        Body_upload_item_api_v1_fields__field_id__records_upload_post: {
+            /** File */
+            file: string;
+            /** Group Id */
+            group_id?: string | null;
+        };
+        /** Body_upload_record_api_v1_rows__row_id__records__field_id__upload_post */
+        Body_upload_record_api_v1_rows__row_id__records__field_id__upload_post: {
+            /** File */
+            file: string;
+        };
         /** Body_upload_workspace_icon_api_v1_workspaces__workspace_id__icon_post */
         Body_upload_workspace_icon_api_v1_workspaces__workspace_id__icon_post: {
             /** File */
@@ -4173,7 +4273,8 @@ export interface components {
          * EntityMeta
          * @description A kind of record a provider offers. `events`: what record triggers can wait for; `lines`: line item fields when
          *     creating one takes them; `links`: related records a record names (an invoice's customer), which can be linked in
-         *     record columns.
+         *     record columns. `files`: each record is a file (record cells carry a `file`, which Files views show, served by
+         *     `/rows/{row}/records/{field}/content` and `/preview`); `uploads`: members can upload files there.
          */
         EntityMeta: {
             /** Creatable */
@@ -4182,6 +4283,8 @@ export interface components {
             events: components["schemas"]["Operator"][];
             /** Fields */
             fields: components["schemas"]["RemoteFieldMeta"][];
+            /** Files */
+            files: boolean;
             /** Key */
             key: string;
             /** Label */
@@ -4196,6 +4299,8 @@ export interface components {
             statuses: components["schemas"]["StatusMeta"][];
             /** Updatable */
             updatable: boolean;
+            /** Uploads */
+            uploads: boolean;
         };
         /**
          * EventTypeMeta
@@ -4855,7 +4960,7 @@ export interface components {
          * ImportSpecMeta
          * @description A board Import → the connection can make: one item per `entity` record, lookup columns (`fields` ticked at first),
          *     groups by one of `group_by` (the first by default), the `filters` it takes (`statuses`, `since`: a day `since_label`
-         *     names, `active`), statuses ticked at first (`default_statuses`; all when empty), subitems (`children`) and record columns
+         *     names, `active`, `folder`: a folder path, for files), statuses ticked at first (`default_statuses`; all when empty), subitems (`children`) and record columns
          *     for `related` records.
          */
         ImportSpecMeta: {
@@ -4870,7 +4975,7 @@ export interface components {
             /** Fields */
             fields: string[];
             /** Filters */
-            filters: ("statuses" | "since" | "active")[];
+            filters: ("statuses" | "since" | "active" | "folder")[];
             /** Group By */
             group_by: string[];
             /** Key */
@@ -5044,7 +5149,8 @@ export interface components {
          * IntegrationImportIn
          * @description An import from a connection (`import`: one of its provider's `imports` in /meta), into a new board (`board`) or an
          *     existing one (`board_id`) with a column linking the same kind of record. Filters apply as the import offers them:
-         *     `statuses` (labels of the entity's statuses), `since` (a day), `active` (leave inactive or archived ones out). `fields`:
+         *     `statuses` (labels of the entity's statuses), `since` (a day), `active` (leave inactive or archived ones out), `folder` (file
+         *     records in this folder path, and its subfolders unless `recursive` is false). `fields`:
          *     lookup columns; `name_field`: the text field naming each item (null: the record's own name, which also stands in where it's empty);
          *     `group_by`: one of the import's; `child` (and `child_fields`): subitems; `related`: record columns for
          *     the related records the import offers (their `field` keys). `add_new` adds an automation that adds an item per new record,
@@ -5076,6 +5182,8 @@ export interface components {
              * @default []
              */
             fields: string[];
+            /** Folder */
+            folder?: string | null;
             /** Group By */
             group_by?: string | null;
             /** Import */
@@ -5087,6 +5195,11 @@ export interface components {
             keep_groups: boolean;
             /** Name Field */
             name_field?: string | null;
+            /**
+             * Recursive
+             * @default true
+             */
+            recursive: boolean;
             /**
              * Related
              * @default []
@@ -6128,7 +6241,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "text" | "number" | "money" | "date" | "bool" | "status" | "email" | "url";
+            kind: "text" | "number" | "money" | "bytes" | "date" | "bool" | "status" | "email" | "url";
             /** Label */
             label: string;
             /** Readable */
@@ -7184,6 +7297,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    provider_hook_check_api_integrations_hooks__token__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
                 };
             };
             /** @description Validation Error */
@@ -8734,6 +8878,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RecordOption"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_item_api_v1_fields__field_id__records_upload_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                field_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_item_api_v1_fields__field_id__records_upload_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Row"];
                 };
             };
             /** @description Validation Error */
@@ -12082,6 +12261,111 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HiddenBy"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_content_api_v1_rows__row_id__records__field_id__content_get: {
+        parameters: {
+            query?: {
+                download?: boolean;
+            };
+            header?: never;
+            path: {
+                row_id: string;
+                field_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    record_preview_api_v1_rows__row_id__records__field_id__preview_get: {
+        parameters: {
+            query?: {
+                size?: "tile" | "large";
+                v?: string | null;
+            };
+            header?: never;
+            path: {
+                row_id: string;
+                field_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upload_record_api_v1_rows__row_id__records__field_id__upload_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                row_id: string;
+                field_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_record_api_v1_rows__row_id__records__field_id__upload_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Row"];
                 };
             };
             /** @description Validation Error */
