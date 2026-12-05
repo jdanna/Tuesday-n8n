@@ -15,12 +15,73 @@ Both nodes can be used as tools by n8n's AI Agent.
 
 ## Install
 
-- **From n8n:** Settings → Community Nodes → Install, then enter `n8n-nodes-tuesday`.
-- **From a build of this repository:**
-  1. Run `npm install && npm run build`.
-  2. Point n8n at the build: set `N8N_CUSTOM_EXTENSIONS=/path/to/Tuesday-n8n/dist`. In Docker, mount `dist/` at
-     `/custom/n8n-nodes-tuesday` in the n8n container and set `N8N_CUSTOM_EXTENSIONS=/custom`.
-  3. Restart n8n. It loads nodes only when it starts.
+The package is not on npm yet, so n8n's Community Nodes screen can't install it. Install it by hand from this
+repository.
+
+### Build the package
+
+Use Node 22.13 or later.
+
+```bash
+git clone https://github.com/jdanna/Tuesday-n8n.git
+cd Tuesday-n8n
+npm install
+npm run build
+npm pack        # writes n8n-nodes-tuesday-0.1.0.tgz
+```
+
+### Install it into n8n
+
+n8n loads community nodes from the `nodes` folder in its data folder (`~/.n8n/nodes`).
+
+**n8n installed with npm:**
+
+1. Copy the package into the folder:
+
+   ```bash
+   mkdir -p ~/.n8n/nodes
+   cp n8n-nodes-tuesday-0.1.0.tgz ~/.n8n/nodes/
+   ```
+
+2. Install it:
+
+   ```bash
+   cd ~/.n8n/nodes
+   npm install --omit=dev --legacy-peer-deps ./n8n-nodes-tuesday-0.1.0.tgz
+   ```
+
+3. Restart n8n.
+
+**n8n in Docker** (the official image; replace `n8n` with your container's name):
+
+1. Copy the package into the container:
+
+   ```bash
+   docker exec n8n mkdir -p /home/node/.n8n/nodes
+   docker cp n8n-nodes-tuesday-0.1.0.tgz n8n:/home/node/.n8n/nodes/
+   ```
+
+2. Install it:
+
+   ```bash
+   docker exec -w /home/node/.n8n/nodes n8n npm install --omit=dev --legacy-peer-deps ./n8n-nodes-tuesday-0.1.0.tgz
+   ```
+
+3. Restart the container: `docker restart n8n`.
+
+Keep `/home/node/.n8n` on a volume, or the node is gone when the container is recreated.
+
+`--legacy-peer-deps` is necessary. n8n already provides `n8n-workflow`, the package's peer dependency. Without the
+flag, npm tries to install it again, with native modules that fail to build.
+
+After the restart, search for **Tuesday** in the node panel. To update, build and pack a newer version, then repeat the
+steps.
+
+### For development: load the build folder
+
+Point n8n at `dist/` instead: set `N8N_CUSTOM_EXTENSIONS=/path/to/Tuesday-n8n/dist`, or in Docker mount `dist/` at
+`/custom/n8n-nodes-tuesday` and set `N8N_CUSTOM_EXTENSIONS=/custom`. Run `npm run build` and restart n8n after each
+change.
 
 ## Credential
 
