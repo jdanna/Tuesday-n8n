@@ -16,7 +16,7 @@ export class TuesdayApi implements ICredentialType {
 		dark: 'file:../nodes/Tuesday/tuesday.dark.svg',
 	};
 
-	documentationUrl = 'https://github.com/jdanna/Tuesday-n8n#credentials';
+	documentationUrl = 'https://github.com/jdanna/Tuesday-n8n#credential';
 
 	properties: INodeProperties[] = [
 		{
