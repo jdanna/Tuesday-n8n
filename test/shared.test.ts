@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { BoardDetail, FieldTypeMeta } from '../nodes/Tuesday/shared';
 import {
@@ -14,16 +13,13 @@ import {
 	withMentions,
 } from '../nodes/Tuesday/shared';
 import row from './fixtures/row.json';
+import boardJson from './fixtures/board.json';
+import fieldTypesJson from './fixtures/field-types.json';
+import sharedPalette from '../tuesday/palette.json';
 
-const board = JSON.parse(
-	readFileSync(new URL('./fixtures/board.json', import.meta.url), 'utf8'),
-) as BoardDetail;
+const board = boardJson as unknown as BoardDetail;
 const types = new Map(
-	(
-		JSON.parse(
-			readFileSync(new URL('./fixtures/field-types.json', import.meta.url), 'utf8'),
-		) as FieldTypeMeta[]
-	).map((t) => [t.key, t]),
+	(fieldTypesJson as unknown as FieldTypeMeta[]).map((t) => [t.key, t]),
 );
 const col = (name: string) => board.fields.find((f) => f.name === name)!;
 
@@ -238,9 +234,6 @@ describe('links, files, mentions and errors', () => {
 
 describe('palette', () => {
 	it('matches the server’s', () => {
-		const shared = JSON.parse(
-			readFileSync(new URL('../../backend/tests/shared/palette.json', import.meta.url), 'utf8'),
-		);
-		expect(PALETTE).toEqual(shared.palette);
+		expect(PALETTE).toEqual(sharedPalette.palette);
 	});
 });

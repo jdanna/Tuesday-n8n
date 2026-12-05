@@ -5,10 +5,10 @@
 	"categories": ["Productivity"],
 	"resources": {
 		"credentialDocumentation": [
-			{ "url": "https://github.com/jdanna/Tuesday/tree/main/n8n#credentials" }
+			{ "url": "https://github.com/jdanna/Tuesday-n8n#credentials" }
 		],
 		"primaryDocumentation": [
-			{ "url": "https://github.com/jdanna/Tuesday/tree/main/n8n#tuesday-trigger" }
+			{ "url": "https://github.com/jdanna/Tuesday-n8n#tuesday-trigger" }
 		]
 	}
 }

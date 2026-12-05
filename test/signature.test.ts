@@ -1,14 +1,9 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { sign, TOLERANCE_SECONDS, verify } from '../nodes/TuesdayTrigger/signature';
+import signatures from '../tuesday/webhook_signatures.json';
 
 /** Shared with the backend (tests/test_webhook_signatures.py). */
-const shared = JSON.parse(
-	readFileSync(
-		new URL('../../backend/tests/shared/webhook_signatures.json', import.meta.url),
-		'utf8',
-	),
-) as {
+const shared = signatures as {
 	cases: Array<{ secret: string; t: number; body: string; header: string }>;
 };
 

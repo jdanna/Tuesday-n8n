@@ -11,11 +11,10 @@
 		"name": "Joey D'Anna",
 		"email": "25439364+jdanna@users.noreply.github.com"
 	},
-	"homepage": "https://github.com/jdanna/Tuesday/tree/main/n8n",
+	"homepage": "https://github.com/jdanna/Tuesday-n8n#readme",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/jdanna/Tuesday.git",
-		"directory": "n8n"
+		"url": "git+https://github.com/jdanna/Tuesday-n8n.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",
@@ -25,7 +24,8 @@
 		"lint:fix": "n8n-node lint --fix",
 		"typecheck": "tsc --noEmit -p tsconfig.test.json",
 		"test": "vitest run",
-		"gen:api": "openapi-typescript ../backend/tests/shared/openapi.json -o nodes/Tuesday/api-types.ts",
+		"gen:api": "openapi-typescript tuesday/openapi.json -o nodes/Tuesday/api-types.ts",
+		"sync:tuesday": "node scripts/sync-tuesday.mjs && npm run gen:api",
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"
 	},
@@ -44,15 +44,16 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "0.54.4",
-		"@types/node": "^22.20.5",
-		"eslint": "9.32.0",
-		"n8n-workflow": "2.16.0",
-		"openapi-typescript": "~7.13.0",
-		"prettier": "3.6.2",
-		"release-it": "^21.1.0",
-		"typescript": "5.9.2",
-		"vitest": "^4.1.12"
+		"@n8n/node-cli": "^1.5.3",
+		"@types/node": "^24.19.4",
+		"eslint": "^10.16.0",
+		"n8n-workflow": "^3.5.1",
+		"openapi-typescript": "^7.13.0",
+		"prettier": "^3.10.2",
+		"release-it": "^21.1.3",
+		"typescript": "^5.9.3",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2"
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"

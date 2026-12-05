@@ -4,7 +4,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 export const TOLERANCE_SECONDS = 300;
 
 /** `X-Tuesday-Signature: t=<unix>,v1=<hex>`: an HMAC-SHA256 of "<t>.<raw body>" keyed by the webhook's secret
- *  (backend/app/services/webhooks.py `sign`, cases in backend/tests/shared/webhook_signatures.json). */
+ *  (backend/app/services/webhooks.py `sign`, cases in its backend/tests/shared/webhook_signatures.json, copied to tuesday/). */
 export function sign(secret: string, body: string | Buffer, t: number): string {
 	const mac = createHmac('sha256', secret).update(`${t}.`).update(body).digest('hex');
 	return `t=${t},v1=${mac}`;

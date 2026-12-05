@@ -1,6 +1,6 @@
 # n8n-nodes-tuesday
 
-n8n nodes for [Tuesday](https://github.com/jdanna/Tuesday), the self-hosted work manager:
+[n8n](https://n8n.io) community nodes for [Tuesday](https://github.com/jdanna/Tuesday), the self-hosted work manager.
 
 - **Tuesday** reads and writes boards, columns, groups, items, subitems, comments, files, notebooks, workspaces and members.
 - **Tuesday Trigger** starts a workflow when items change. It subscribes to Tuesday's outgoing webhooks for you and checks
@@ -8,12 +8,19 @@ n8n nodes for [Tuesday](https://github.com/jdanna/Tuesday), the self-hosted work
 
 Both nodes can be used as tools by n8n's AI Agent.
 
+## Requirements
+
+- A Tuesday server and an API key from it (Settings → API keys).
+- n8n 2.x. The nodes are tested with n8n 2.50.
+
 ## Install
 
-- **Community nodes:** Settings → Community Nodes → Install, then enter `n8n-nodes-tuesday`.
-- **Self-hosted, from this folder:** run `npm install && npm run build`, then point n8n at the build:
-  `N8N_CUSTOM_EXTENSIONS=/path/to/n8n/dist`, or mount `dist/` at `/custom/n8n-nodes-tuesday` in the n8n container and set
-  `N8N_CUSTOM_EXTENSIONS=/custom`.
+- **From n8n:** Settings → Community Nodes → Install, then enter `n8n-nodes-tuesday`.
+- **From a build of this repository:**
+  1. Run `npm install && npm run build`.
+  2. Point n8n at the build: set `N8N_CUSTOM_EXTENSIONS=/path/to/Tuesday-n8n/dist`. In Docker, mount `dist/` at
+     `/custom/n8n-nodes-tuesday` in the n8n container and set `N8N_CUSTOM_EXTENSIONS=/custom`.
+  3. Restart n8n. It loads nodes only when it starts.
 
 ## Credential
 
@@ -124,19 +131,32 @@ pings.
 
 ## Development
 
-From this folder:
-
 ```bash
 npm install
-npm run build        # n8n-node build → dist/
-npm test             # Vitest: mapping, filters, output, signatures (shared cases with the backend), descriptions
+npm run build          # n8n-node build → dist/
+npm test               # Vitest: mapping, filters, output, signatures, descriptions, API types
 npm run typecheck
-npm run lint         # n8n's community node rules
-npm run gen:api      # API types from ../backend/tests/shared/openapi.json (scripts/dev.sh gen-types runs it)
+npm run lint           # n8n's community node rules (strict mode)
+npm run dev            # n8n with these nodes, reloading on change (n8n-node dev)
 ```
 
-`scripts/dev.sh n8n` in the repo root builds the package and starts n8n beside the dev stack at http://localhost:5678.
-Its Tuesday URL is `http://api:8000`. Run it again after a build, since n8n loads nodes only when it starts.
+To try the nodes against a Tuesday dev stack, check out Tuesday next to this repository (`../Tuesday`) and run
+`scripts/dev.sh n8n` there. It builds this package and starts n8n at http://localhost:5678. The credential's Tuesday
+URL is then `http://api:8000`.
 
-The webhook signature rule lives on both sides: its cases are in `backend/tests/shared/webhook_signatures.json`, checked
-by `backend/tests/test_webhook_signatures.py` and `test/signature.test.ts`.
+### Files shared with Tuesday
+
+`tuesday/` holds copies of three files from Tuesday's `backend/tests/shared/`:
+
+| File | Used for |
+|---|---|
+| `openapi.json` | Tuesday's API schema. `nodes/Tuesday/api-types.ts` is generated from it. |
+| `webhook_signatures.json` | Signature test cases. The trigger's `signature.ts` must agree with Tuesday's `services/webhooks.py`. |
+| `palette.json` | Tuesday's named colors. |
+
+After a Tuesday change to the API, webhooks or palette, run `npm run sync:tuesday`. It copies the files from `../Tuesday`
+(or from `TUESDAY_DIR`) and regenerates the API types. Then run `npm test`.
+
+## License
+
+MIT

@@ -21,7 +21,7 @@ export type Output = 'simple' | 'raw' | 'both';
 /** The API's `format` for each output choice. */
 export const FORMATS: Record<Output, string> = { simple: 'named', raw: 'values', both: 'full' };
 
-/** Tuesday's named colors (backend/tests/shared/palette.json, checked by test/shared.test.ts). */
+/** Tuesday's named colors (tuesday/palette.json, from Tuesday's backend/tests/shared; checked by test/shared.test.ts). */
 export const PALETTE = [
 	'teal',
 	'blue',
